@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Générateur professionnel de traites (lettres de change) - Remplissage automatique et impression précise">
+    <title>Générateur de Traites - Lettre de Change | Production Ready</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Générateur de Traites</h1>
+                <p class="subtitle">Lettre de Change - Formulaire Officiel</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="instructions-panel">
+                <div class="info-box">
+                    <h3>Guide d'utilisation</h3>
+                    <ol>
+                        <li>Remplissez tous les champs obligatoires <span class="required">*</span></li>
+                        <li>Utilisez <strong>"Aperçu"</strong> pour vérifier le positionnement</li>
+                        <li>Placez le formulaire officiel dans l'imprimante</li>
+                        <li>Configurez l'impression : A4, marges 0mm, échelle 100%</li>
+                        <li>Imprimez uniquement les données (fond transparent)</li>
+                    </ol>
+                    <p class="tip"><strong>Note :</strong> Si les positions ne sont pas exactes, utilisez <strong>"Aperçu"</strong> pour ouvrir la grille de calibration et ajuster le positionnement.</p>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <form id="traiteForm" class="traite-form-input">
+                    <fieldset class="form-section">
+                        <legend>Informations principales</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ordrePaiement">
+                                    Ordre de paiement L - C N°
+                                </label>
+                                <input type="text" id="ordrePaiement" name="ordrePaiement"
+                                       placeholder="Ex: 009911990105" maxlength="20">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateEcheance">
+                                    <span class="required">*</span> Date d'échéance
+                                </label>
+                                <input type="date" id="dateEcheance" name="dateEcheance" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="montant">
+                                    <span class="required">*</span> Montant
+                                </label>
+                                <input type="number" id="montant" name="montant"
+                                       step="0.01" min="0" placeholder="Ex: 3000.00" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="monnaie">
+                                    <span class="required">*</span> Monnaie
+                                </label>
+                                <input type="text" id="monnaie" name="monnaie"
+                                       value="TND" maxlength="10" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="montantLettres">
+                                Montant en lettres (généré automatiquement)
+                            </label>
+                            <input type="text" id="montantLettres" name="montantLettres"
+                                   readonly class="readonly-field">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section">
+                        <legend>RIB / Informations bancaires</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="codeItab">
+                                    <span class="required">*</span> Code itab
+                                </label>
+                                <input type="text" id="codeItab" name="codeItab"
+                                       maxlength="10" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="codeAgence">
+                                    <span class="required">*</span> Code Agence
+                                </label>
+                                <input type="text" id="codeAgence" name="codeAgence"
+                                       maxlength="10" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="numeroCompte">
+                                    <span class="required">*</span> N° de Compte
+                                </label>
+                                <input type="text" id="numeroCompte" name="numeroCompte"
+                                       maxlength="20" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="banque">
+                                <span class="required">*</span> Banque
+                            </label>
+                            <input type="text" id="banque" name="banque"
+                                   placeholder="Nom de la banque" required>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section">
+                        <legend>Parties concernées</legend>
+
+                        <div class="form-group full-width">
+                            <label for="aLordreDe">
+                                <span class="required">*</span> A l'ordre de
+                            </label>
+                            <input type="text" id="aLordreDe" name="aLordreDe" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="payeur">
+                                <span class="required">*</span> Payeur
+                            </label>
+                            <input type="text" id="payeur" name="payeur" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="tireur">
+                                Tireur (الساحب)
+                            </label>
+                            <input type="text" id="tireur" name="tireur">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="tire">
+                                Tiré (السحوب عليه)
+                            </label>
+                            <input type="text" id="tire" name="tire">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="nomCedant">
+                                Nom du cédant
+                            </label>
+                            <input type="text" id="nomCedant" name="nomCedant">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section">
+                        <legend>Informations complémentaires</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lieuCreation">
+                                    Lieu de création
+                                </label>
+                                <input type="text" id="lieuCreation" name="lieuCreation">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateCreation">
+                                    Date de création
+                                </label>
+                                <input type="date" id="dateCreation" name="dateCreation">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="valeurEn">
+                                Valeur en
+                            </label>
+                            <input type="text" id="valeurEn" name="valeurEn">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="domiciliation">
+                                Domiciliation
+                            </label>
+                            <input type="text" id="domiciliation" name="domiciliation">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-section">
+                        <legend>Options</legend>
+
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="protestable" name="protestable">
+                                <span>Protestable</span>
+                            </label>
+
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="acceptation" name="acceptation">
+                                <span>Acceptation (للقبول)</span>
+                            </label>
+
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="avail" name="avail">
+                                <span>Avail (الكفاية)</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="button" id="simulationBtn" class="btn btn-info">Simulation</button>
+                        <button type="button" id="previewBtn" class="btn btn-secondary">Aperçu</button>
+                        <button type="button" id="printBtn" class="btn btn-primary">Imprimer</button>
+                        <button type="button" id="resetBtn" class="btn btn-outline">Réinitialiser</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Zone d'impression - Positionnement précis -->
+        <div id="printArea" class="print-area">
+            <div class="traite-form-overlay">
+                <!-- Champs positionnés précisément selon le PDF -->
+                <div class="field ordre-paiement"></div>
+                <div class="field date-echeance"></div>
+                <div class="field montant"></div>
+                <div class="field monnaie"></div>
+                <div class="field montant-lettres"></div>
+                <div class="field code-itab"></div>
+                <div class="field code-agence"></div>
+                <div class="field numero-compte"></div>
+                <div class="field banque"></div>
+                <div class="field a-lordre-de"></div>
+                <div class="field payeur"></div>
+                <div class="field tireur"></div>
+                <div class="field tire"></div>
+                <div class="field nom-cedant"></div>
+                <div class="field lieu-creation"></div>
+                <div class="field date-creation"></div>
+                <div class="field echeance-duplicate"></div>
+                <div class="field aval-field"></div>
+                <div class="field valeur-en"></div>
+                <div class="field domiciliation"></div>
+                <div class="field protestable"></div>
+                <div class="field acceptation"></div>
+                <div class="field avail"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

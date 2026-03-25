@@ -1,0 +1,7 @@
+# App is fully static (no node_modules expected), but keep the context clean anyway.
+node_modules
+git
+.git
+.github
+*.log
+
